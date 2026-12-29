@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一折一花 · 互动窗花设计台</title>
+<link rel="stylesheet" href="studio.css"><script src="mirror.js" defer></script><script src="studio.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20 1 39 20 20 39 1 20ZM20 6l-4 9 4 3 4-3Zm14 14-9-4-3 4 3 4ZM20 34l4-9-4-3-4 3ZM6 20l9 4 3-4-3-4Z"/></svg><strong>一折一花</strong></div><span>互动窗花设计台</span></header>
+<main>
+<div class="heading"><div><h1>纸上生花</h1><p>在一角红纸上落剪，沿折痕打开，看这一刀如何连成花。</p></div><button class="text-btn" id="help" type="button">操作说明 ↗</button></div>
+<div class="layout">
+<section class="bench" aria-label="纸样工作区">
+<div class="bench-head"><div class="paper-title"><h2 id="paper-name">菱花</h2><span id="cut-count"></span></div><span id="stage-text"></span></div>
+<div class="mat">
+<svg id="board" viewBox="-25 -25 370 370" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">红纸剪口与逐折展开</title><desc id="svg-desc">折起时点纸边定位，也可使用右侧纸边菜单与位置滑块。</desc>
+<defs>
+<linearGradient id="paper" x2=".88" y2="1"><stop stop-color="#ce4935"/><stop offset=".54" stop-color="#ba382b"/><stop offset="1" stop-color="#9e2e26"/></linearGradient>
+<pattern id="fibres" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M1 3l2-.5M9 7l1.5-.3" stroke="#fff0d5" opacity=".18" stroke-width=".4"/></pattern>
+<mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="white"/><g id="cuts" fill="black"></g></mask>
+<g id="quarter" mask="url(#holes)"><rect width="160" height="160" fill="url(#paper)"/><rect width="160" height="160" fill="url(#fibres)"/><path d="M160 0v160H0" fill="none" stroke="#ffe0b6" opacity=".45" stroke-width=".8" stroke-dasharray="3 3"/></g>
+</defs>
+<path class="corners" d="M-5 8V-5H8M312-5h13V8M325 312v13h-13M8 325H-5v-13"/>
+<g id="assembly"><use href="#quarter"/><g id="bottom-panel"><use href="#quarter" transform="translate(0 320) scale(1 -1)"/></g><g id="right-panel"><use href="#quarter" transform="translate(320 0) scale(-1 1)"/><use href="#quarter" transform="translate(320 320) scale(-1 -1)"/></g></g>
+<path id="guide" fill="#ffce79" fill-opacity=".26" stroke="#ffe8a9" stroke-dasharray="3 2" stroke-width="1.4" pointer-events="none"/>
+</svg>
+</div>
+<div class="under"><span class="stepper" id="steps" aria-hidden="true"><i></i><i></i><i></i></span><p id="status" role="status"></p></div>
+<div class="transport"><button id="back">合回一折</button><button class="primary" id="forward">展开一折</button><button id="export">保存窗花 SVG</button></div>
+</section>
+<aside class="tools"><h2>选一张纸样</h2><div id="library" class="library" role="group" aria-label="样稿"></div>
+<h2 class="tool-title">落剪</h2>
+<div class="shape-row"><label for="shape">剪口</label><select id="shape"><option value="leaf">柳叶</option><option value="triangle">三角</option><option value="petal">花瓣</option></select>
+<label for="edge">纸边</label><select id="edge"><option value="bottom">下折边</option><option value="right">右折边</option><option value="top">上外边</option><option value="left">左外边</option></select></div>
+<label class="range" for="position">沿边位置 <output id="pos-out"></output></label><input id="position" type="range" min="0" max="160" value="80">
+<label class="range" for="depth">剪入深度 <output id="depth-out"></output></label><input id="depth" type="range" min="5" max="60" value="26">
+<div class="action-row"><button class="primary" id="cut">剪下这一刀</button><button id="undo">撤销上一刀</button></div>
+<details id="precise"><summary>用三点坐标精确试剪</summary><form id="proof-form"><label for="vertices">依次输入同边两端点和纸内刀尖</label><input id="vertices" value="60,160 100,160 80,136" maxlength="96" spellcheck="false"><button>按坐标剪三角</button><p id="proof-note" role="status"></p></form></details>
+</aside></div>
+</main>
+<dialog id="instruction"><h2>怎样剪出一张窗花</h2><ol><li>选「白纸起稿」从一张折纸开始，或选现成纸样，点「回到折纸」继续剪。</li><li>点折纸的一条边，或用纸边菜单和滑块定位。浅金色轮廓是下一刀的预览。</li><li>先剪一刀，再向下、向右各开一折。展开途中可以取消。回到折纸后可继续剪，也可撤销上一刀。</li><li>全部展开后可将窗花保存为独立 SVG。切换纸样会载入所选样稿。</li></ol><form method="dialog"><button class="primary">回到设计台</button></form></dialog>
+</body></html>
